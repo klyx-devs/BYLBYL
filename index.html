@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#08090b" />
+    <meta name="description" content="APEX GARAGE — премиальный автомобильный сервис. Диагностика, обслуживание, ремонт и детейлинг." />
+    <meta name="color-scheme" content="dark" />
+    <title>APEX GARAGE — Precision. Performance. Perfection.</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  </head>
+  <body>
+    <div id="app-boot-status" role="status" aria-live="polite">
+      <div class="boot-card">
+        <strong>APEX GARAGE</strong>
+        <span>Загрузка сайта…</span>
+        <small>Если это сообщение не исчезает, проверьте публикацию GitHub Pages через GitHub Actions.</small>
+      </div>
+    </div>
+    <div id="root"></div>
+    <style>
+      #app-boot-status { position: fixed; inset: 0; z-index: 99999; display: grid; place-items: center; padding: 24px; background: #08090b; color: #f5f5f5; font: 14px/1.5 system-ui, sans-serif; text-align: center; }
+      .boot-card { max-width: 440px; display: grid; gap: 12px; }
+      .boot-card strong { color: #ff6338; letter-spacing: .18em; font-size: 22px; }
+      .boot-card span { font-size: 16px; }
+      .boot-card small { color: #9da3ad; }
+    </style>
+    <script>
+      window.addEventListener('error', function (event) {
+        var target = event.target;
+        if (target && target.tagName === 'SCRIPT' && target.type === 'module') {
+          var status = document.getElementById('app-boot-status');
+          if (status) status.querySelector('span').textContent = 'Не удалось загрузить приложение. Проверьте GitHub Pages и сборку dist.';
+        }
+      }, true);
+      window.addEventListener('unhandledrejection', function () {
+        var status = document.getElementById('app-boot-status');
+        if (status) status.querySelector('span').textContent = 'Ошибка запуска приложения. Подробности доступны в Console.';
+      });
+    </script>
+    <script type="module" src="./src/main.tsx"></script>
+  </body>
+</html>
